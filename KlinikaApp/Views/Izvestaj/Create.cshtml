@@ -1,0 +1,59 @@
+@model KlinikaApp.Models.TblIzvestaj
+
+@{
+    ViewData["Title"] = "Novi izveštaj";
+    var karton = ViewBag.Karton as KlinikaApp.Models.TblKarton;
+}
+
+<h1>Dodaj novi izveštaj</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Dropdown Termin -->
+            <div class="form-group">
+                <label asp-for="TerminId" class="control-label"></label>
+                <select asp-for="TerminId" class="form-control" asp-items="ViewBag.TerminId">
+                    <option value="">-- Izaberite termin --</option>
+                </select>
+            </div>
+
+            <!-- Hidden polja za Doktor i Karton -->
+            <input type="hidden" asp-for="DoktorId" />
+            <input type="hidden" asp-for="KartonId" />
+
+            <!-- Dijagnoza -->
+            <div class="form-group">
+                <label asp-for="Dijagnoza" class="control-label"></label>
+                <input asp-for="Dijagnoza" class="form-control" />
+                <span asp-validation-for="Dijagnoza" class="text-danger"></span>
+            </div>
+
+            <!-- Terapija -->
+            <div class="form-group">
+                <label asp-for="Terapija" class="control-label"></label>
+                <input asp-for="Terapija" class="form-control" />
+                <span asp-validation-for="Terapija" class="text-danger"></span>
+            </div>
+
+            <!-- Napomena -->
+            <div class="form-group">
+                <label asp-for="Napomena" class="control-label"></label>
+                <input asp-for="Napomena" class="form-control" />
+                <span asp-validation-for="Napomena" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Saèuvaj izveštaj" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

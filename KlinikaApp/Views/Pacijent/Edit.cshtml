@@ -1,0 +1,62 @@
+@model KlinikaApp.Models.TblPacijent
+
+@{
+    ViewData["Title"] = "Izmena pacijenta";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-12 col-md-6 col-lg-5">
+        <div class="info-card">
+            <div class="text-center mb-4">
+                <h2 class="mb-1" style="color: var(--color-primary-dark)">Izmena pacijenta</h2>
+                <hr style="border-color: var(--color-primary-dark); width: 60px; margin: 0.5rem auto 1.5rem;" />
+            </div>
+
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" asp-for="PacijentId" />
+
+                <div class="form-group mb-3">
+                    <label asp-for="Ime" class="form-label"></label>
+                    <input asp-for="Ime" class="form-control" placeholder="Unesite ime" />
+                    <span asp-validation-for="Ime" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Prezime" class="form-label"></label>
+                    <input asp-for="Prezime" class="form-control" placeholder="Unesite prezime" />
+                    <span asp-validation-for="Prezime" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Jmbg" class="form-label"></label>
+                    <input asp-for="Jmbg" class="form-control" placeholder="Unesite JMBG" />
+                    <span asp-validation-for="Jmbg" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="DatumRodjenja" class="form-label"></label>
+                    <input asp-for="DatumRodjenja" class="form-control" type="date" />
+                    <span asp-validation-for="DatumRodjenja" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Adresa" class="form-label"></label>
+                    <input asp-for="Adresa" class="form-control" placeholder="Unesite adresu" />
+                    <span asp-validation-for="Adresa" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <input type="submit" value="Saèuvaj" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-details">Nazad</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

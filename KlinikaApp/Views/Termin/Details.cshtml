@@ -1,0 +1,44 @@
+@model KlinikaApp.Models.TblTermin
+
+@{
+    ViewData["Title"] = "Detalji termina";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-gradient" style="background: linear-gradient(90deg, #6f42c1, #007bff); color: white;">
+            <h3 class="mb-0 text-center fw-bold">Detalji termina</h3>
+        </div>
+
+        <div class="card-body px-5 py-4">
+            <div class="text-center mb-4">
+                <h4 class="fw-bold text-primary mb-1">
+                    @Model.VremePocetka.ToString("dd.MM.yyyy. HH:mm")
+                </h4>
+                <span class="badge bg-info fs-6 px-3 py-2">@Model.Status</span>
+            </div>
+
+            <hr />
+
+            <dl class="row fs-5">
+                <dt class="col-sm-4 text-secondary fw-semibold">Trajanje</dt>
+                <dd class="col-sm-8">@Model.TrajanjeMinuta minuta</dd>
+
+                <dt class="col-sm-4 text-secondary fw-semibold">Doktor</dt>
+                <dd class="col-sm-8">@Model.Doktor?.Ime @Model.Doktor?.Prezime</dd>
+
+                <dt class="col-sm-4 text-secondary fw-semibold">Pacijent</dt>
+                <dd class="col-sm-8">@Model.Pacijent?.Ime @Model.Pacijent?.Prezime</dd>
+            </dl>
+        </div>
+
+        <div class="card-footer text-center bg-light py-3">
+            <a asp-action="Edit" asp-route-id="@Model?.TerminId" class="btn btn-warning px-4 me-2">
+                Izmeni
+            </a>
+            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                Nazad na listu
+            </a>
+        </div>
+    </div>
+</div>

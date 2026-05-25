@@ -1,0 +1,78 @@
+@model KlinikaApp.Models.TblKarton
+
+@{
+    ViewData["Title"] = "Detalji kartona";
+    var izvestaji = Model.TblIzvestajs?.OrderByDescending(i => i.Datum).ToList()
+                    ?? new List<KlinikaApp.Models.TblIzvestaj>();
+}
+
+<h1 class="mb-4 text-center" style="color: var(--color-primary-dark)">Detalji kartona</h1>
+
+<div class="info-card mb-4">
+    <h4>Podaci o kartonu</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Pacijent</dt>
+        <dd class="col-sm-9">@Model.Pacijent?.Ime @Model.Pacijent?.Prezime - JMBG: @Model.Pacijent?.Jmbg</dd>
+
+        <dt class="col-sm-3">Datum kreiranja</dt>
+        <dd class="col-sm-9">@Model.DatumKreiranja?.ToString("dd.MM.yyyy")</dd>
+
+        <dt class="col-sm-3">Hroniène bolesti</dt>
+        <dd class="col-sm-9">@Model.HronicneBolesti</dd>
+
+        <dt class="col-sm-3">Alergije</dt>
+        <dd class="col-sm-9">@Model.Alergije</dd>
+
+        <dt class="col-sm-3">Napomena</dt>
+        <dd class="col-sm-9">@Model.Napomena</dd>
+    </dl>
+</div>
+
+<div class="info-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Izveštaji pacijenta</h4>
+        @if (User.IsInRole("Doktor"))
+        {
+            <a asp-controller="Izvestaj" asp-action="Create" asp-route-id="@Model.KartonId" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus"></i> Dodaj izveštaj
+            </a>
+        }
+    </div>
+
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Datum</th>
+                <th>Dijagnoza</th>
+                <th>Terapija</th>
+                <th>Napomena</th>
+                <th>Doktor</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var izvestaj in izvestaji)
+            {
+                <tr onclick="location.href='@Url.Action("Details", "Izvestaj", new { id = izvestaj.IzvestajId })'" style="cursor:pointer">
+                    <td>@izvestaj.Datum.ToString("dd.MM.yyyy")</td>
+                    <td>@izvestaj.Dijagnoza</td>
+                    <td>@izvestaj.Terapija</td>
+                    <td>@izvestaj.Napomena</td>
+                    <td>@izvestaj.Doktor?.Ime @izvestaj.Doktor?.Prezime</td>
+                    <td class="d-flex gap-2 justify-content-end">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Izvestaj" asp-action="Edit" asp-route-id="@izvestaj.IzvestajId" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-controller="Izvestaj" asp-action="Delete" asp-route-id="@izvestaj.IzvestajId" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

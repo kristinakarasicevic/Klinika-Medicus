@@ -1,0 +1,66 @@
+@model KlinikaApp.Models.TblTermin
+
+@{
+    ViewData["Title"] = "Novi termin";
+
+    // Default vrednosti
+    var defaultDate = DateTime.Now.AddDays(7);
+    var defaultDateTime = defaultDate.ToString("yyyy-MM-ddTHH:mm"); // format za datetime-local
+    var defaultDuration = 30;
+}
+
+<h1 class="mb-4 text-center" style="color: var(--color-primary-dark)">Dodaj novi termin</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="info-card">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Pacijent -->
+                <div class="form-group mb-3">
+                    <label class="form-label">Pacijent</label>
+                    <select asp-for="PacijentId" class="form-control" asp-items="@(ViewData["PacijentId"] as SelectList)"></select>
+                    <span asp-validation-for="PacijentId" class="text-danger"></span>
+                </div>
+
+                <!-- Doktor -->
+                <div class="form-group mb-3">
+                    <label class="form-label">Doktor</label>
+                    <select asp-for="DoktorId" class="form-control" asp-items="@(ViewData["DoktorId"] as SelectList)"></select>
+                    <span asp-validation-for="DoktorId" class="text-danger"></span>
+                </div>
+
+                <!-- Datum i vreme poèetka -->
+                <div class="form-group mb-3">
+                    <label asp-for="VremePocetka" class="form-label">Datum i vreme</label>
+                    @{
+                        var datumZaInput = Model.VremePocetka != default(DateTime)
+                        ? Model.VremePocetka
+                        : DateTime.Now;
+                    }
+                    <input asp-for="VremePocetka" type="datetime-local"
+                           value="@(datumZaInput.ToString("yyyy-MM-ddTHH:mm"))" class="form-control" />
+                    <span asp-validation-for="VremePocetka" class="text-danger"></span>
+                </div>
+
+                <!-- Trajanje u minutima -->
+                <div class="form-group mb-3">
+                    <label asp-for="TrajanjeMinuta" class="form-label">Trajanje (min)</label>
+                    <input asp-for="TrajanjeMinuta" class="form-control" type="number" min="0" value="@defaultDuration" />
+                    <span asp-validation-for="TrajanjeMinuta" class="text-danger"></span>
+                </div>
+
+                <!-- Dugmad -->
+                <div class="form-group mt-3 d-flex flex-column gap-2">
+                    <input type="submit" value="Saèuvaj" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-details mt-2 text-center">Nazad na listu</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

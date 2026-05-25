@@ -1,0 +1,71 @@
+@model IEnumerable<KlinikaApp.Models.TblIzvestaj>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Datum)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dijagnoza)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Terapija)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Napomena)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Doktor)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Karton)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Termin)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Datum)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Dijagnoza)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Terapija)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Napomena)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Doktor.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Karton.KartonId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Termin.TerminId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IzvestajId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IzvestajId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IzvestajId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

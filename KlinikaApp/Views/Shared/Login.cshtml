@@ -1,0 +1,56 @@
+﻿@model KlinikaApp.ViewModels.LoginViewModel
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<TblKorisnik> signInManager
+
+<div class="row justify-content-center mt-5">
+    <div class="col-12 col-md-5 col-lg-4">
+        <div class="info-card">
+            <div class="text-center mb-4">
+                <img src="~/images/medicus logo transparent.png" alt="Logo Klinike" class="logo-img" />
+                <h1 class="mb-1" style="color: var(--color-primary-dark)">Prijava</h1>
+                <p style="color: var(--color-text-light)">Unesite svoje podatke za pristup nalogu</p>
+            </div>
+
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Email" class="form-label">Email adresa</label>
+                    <input asp-for="Email" class="form-control" placeholder="Unesite svoju email adresu" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3 position-relative">
+                    <label asp-for="Password" class="form-label">Lozinka</label>
+                    <div class="input-group">
+                        <input asp-for="Password" class="form-control rounded-end" id="Password" type="password" placeholder="Unesite lozinku" />
+                        <button type="button" class="btn btn-password" onclick="togglePassword('Password')" title="Prikaži lozinku">👁</button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-check mb-3">
+                    <input asp-for="RememberMe" class="form-check-input" id="RememberMe" />
+                    <label asp-for="RememberMe" class="form-check-label">Zapamti me</label>
+                </div>
+
+                <div class="d-grid mb-2">
+                    <button type="submit" class="btn btn-primary btn-lg" style="color: black;">Prijavi se</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === "password" ? "text" : "password";
+        }
+    </script>
+}

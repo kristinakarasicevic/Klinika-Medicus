@@ -1,0 +1,100 @@
+﻿@model KlinikaApp.Models.KorisnikViewModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-12 col-md-6 col-lg-5">
+        <div class="info-card">
+            <div class="text-center mb-4">
+                <img src="~/images/medicus logo transparent.png" alt="Logo Klinike" class="logo-img" />
+                <h1 class="mb-1" style="color: var(--color-primary-dark)">Kreiraj korisnika</h1>
+                <p style="color: var(--color-text-light)">Popuni sve potrebne informacije</p>
+            </div>
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Ime" class="form-label"></label>
+                    <input asp-for="Ime" class="form-control" placeholder="Unesite ime" />
+                    <span asp-validation-for="Ime" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Prezime" class="form-label"></label>
+                    <input asp-for="Prezime" class="form-control" placeholder="Unesite prezime" />
+                    <span asp-validation-for="Prezime" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="Unesite email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Biografija" class="form-label"></label>
+                    <textarea asp-for="Biografija" class="form-control" rows="3" placeholder="Kratka biografija"></textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Slika korisnika</label>
+                    <input type="file" name="slikaFile" class="form-control" />
+                </div>
+
+                <!-- Lozinka -->
+                <div class="form-group mb-3 position-relative">
+                    <label asp-for="Lozinka" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="Lozinka" class="form-control rounded-end" id="Lozinka" type="password" placeholder="Unesite lozinku" />
+                        <button type="button" class="btn btn-password" onclick="togglePassword('Lozinka')">👁</button>
+                    </div>
+                    <span asp-validation-for="Lozinka" class="text-danger"></span>
+                </div>
+
+                <!-- Potvrda Lozinke -->
+                <div class="form-group mb-3 position-relative">
+                    <label asp-for="PotvrdaLozinke" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="PotvrdaLozinke" class="form-control rounded-end" id="PotvrdaLozinke" type="password" placeholder="Potvrdite lozinku" />
+                        <button type="button" class="btn btn-password" onclick="togglePassword('PotvrdaLozinke')">👁</button>
+                    </div>
+                    <span asp-validation-for="PotvrdaLozinke" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Telefon" class="form-label"></label>
+                    <input asp-for="Telefon" class="form-control" placeholder="Broj telefona" />
+                    <span asp-validation-for="Telefon" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label asp-for="UlogaId" class="form-label"></label>
+                    <select asp-for="UlogaId" class="form-control" asp-items="ViewBag.UlogaId"></select>
+                </div>
+
+                <div class="d-grid">
+                    <input type="submit" value="Kreiraj" class="btn btn-primary btn-lg" style="color: black;" />
+                </div>
+            </form>
+
+            <div class="text-center mt-3">
+                <a asp-action="Index" class="text-decoration-none" style="color: var(--color-accent-strong)">Nazad na listu</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === "password" ? "text" : "password";
+        }
+    </script>
+}

@@ -1,0 +1,50 @@
+@model KlinikaApp.Models.TblTermin
+
+@{
+    ViewData["Title"] = "Brisanje termina";
+}
+
+<h1 class="mb-4" style="color: var(--color-primary-dark)">Brisanje termina</h1>
+
+<div class="info-card">
+    <h4 class="mb-3">Detalji termina</h4>
+
+    <table class="table table-borderless" style="width: 100%;">
+        <tbody>
+            <tr>
+                <td><strong>@Html.DisplayNameFor(model => model.VremePocetka):</strong></td>
+                <td>@Model.VremePocetka.ToString("dd.MM.yyyy. HH:mm")</td>
+            </tr>
+            <tr>
+                <td><strong>@Html.DisplayNameFor(model => model.TrajanjeMinuta):</strong></td>
+                <td>@Model.TrajanjeMinuta minuta</td>
+            </tr>
+            <tr>
+                <td><strong>@Html.DisplayNameFor(model => model.Status):</strong></td>
+                <td>@Model.Status</td>
+            </tr>
+            <tr>
+                <td><strong>Doktor:</strong></td>
+                <td>@Model.Doktor?.Ime @Model.Doktor?.Prezime</td>
+            </tr>
+            <tr>
+                <td><strong>Pacijent:</strong></td>
+                <td>@Model.Pacijent?.Ime @Model.Pacijent?.Prezime</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr class="my-4" />
+
+    <div class="text-center">
+        <h4 style="color: red;">Da li ste sigurni da želite da obrišete ovaj termin?</h4>
+
+        <form asp-action="Delete" class="mt-4">
+            <input type="hidden" asp-for="TerminId" />
+            <div class="d-flex justify-content-center gap-3">
+                <input type="submit" value="Da, obriši" class="btn btn-danger px-4" />
+                <a asp-action="Index" class="btn btn-secondary px-4">Ne, nazad</a>
+            </div>
+        </form>
+    </div>
+</div>

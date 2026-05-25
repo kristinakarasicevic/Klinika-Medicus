@@ -1,0 +1,66 @@
+@model KlinikaApp.Models.TblKlinika
+
+@{
+    ViewData["Title"] = "Pregled klinike";
+}
+
+<!-- HERO sekcija -->
+<div class="hero mb-3 text-center">
+    <img src="~/images/medicus logo transparent.png" alt="Logo Klinike" class="logo-img" />
+    <h1>@Model.Naziv</h1>
+
+    @if (User.Identity.IsAuthenticated && ViewBag.Vocative != null)
+    {
+        string poruka = ViewBag.Sex == "male"
+        ? $"{ViewBag.Vocative}, dobrodošao!"
+        : $"{ViewBag.Vocative}, dobrodošla!";
+
+        <p class="fs-4 mt-2">@poruka</p>
+    }
+    else
+    {
+        <p>Dobrodošli u naš sistem upravljanja terminima i kartonima pacijenata</p>
+    }
+</div>
+
+@if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+{
+    <div class="text-end mb-4">
+        <a class="btn btn-edit me-2" asp-action="Edit" asp-route-id="@Model.KlinikaId">
+            <i class="bi bi-pencil"></i> Izmeni kliniku
+        </a>
+    </div>
+}
+
+
+<div class="row g-4">
+    <!-- Glavna kartica sa opisom i slikom -->
+    <div class="col-12 col-lg-8">
+        <div class="info-card">
+            <img src="~/images/slika klinike.jpeg" alt="Slika klinike" class="info-img" />
+            <h4>@Model.Naziv</h4>
+            <p>@Model.Opis</p>
+        </div>
+    </div>
+
+    <!-- Kartica za radno vreme -->
+    <div class="col-12 col-lg-4">
+        <div class="info-card">
+            <h5>Radno vreme</h5>
+            <p>@Html.Raw(Model.RadnoVreme)</p>
+        </div>
+    </div>
+</div>
+
+<!-- Kartica sa kontakt podacima -->
+<div class="row mt-4">
+    <div class="col-12 col-lg-6">
+        <div class="info-card">
+            <h5>Kontakt</h5>
+            <p><strong>@Model.Naziv</strong></p>
+            <p>Adresa: @Model.Adresa</p>
+            <p>Telefon: @Model.Telefon</p>
+            <p>Email: <a href="mailto:@Model.Email">@Model.Email</a></p>
+        </div>
+    </div>
+</div>

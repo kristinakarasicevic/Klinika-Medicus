@@ -1,0 +1,59 @@
+@model IEnumerable<KlinikaApp.Models.TblPacijent>
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<TblKorisnik> UserManager
+@inject SignInManager<TblKorisnik> SignInManager
+
+@{
+    ViewData["Title"] = "Pacijenti";
+    var user = SignInManager.Context.User;
+    bool isAdmin = user.IsInRole("Admin");
+}
+
+<h1 class="mb-4" style="color: var(--color-primary-dark)">Pacijenti</h1>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <a asp-action="Create" class="btn btn-primary">Novi pacijent</a>
+    <input type="text" id="searchInput" class="form-control" placeholder="Pretraži pacijente..." style="max-width: 300px;" />
+</div>
+
+<div id="patientList">
+    @foreach (var item in Model)
+    {
+        <div class="info-card mb-3">
+            <div class="d-flex justify-content-between align-items-start">
+                <!-- Tekst -->
+                <div class="flex-grow-1 me-3">
+                    <h5 class="mb-1">@item.Ime @item.Prezime</h5>
+                    <hr style="margin: 0 0 0.5rem 0; border-color: rgba(0,0,0,0.1);" />
+                    <p class="mb-0"><strong>JMBG:</strong> @item.Jmbg</p>
+                    <p class="mb-0"><strong>Datum roðenja:</strong> @item.DatumRodjenja.ToShortDateString()</p>
+                    <p class="mb-0"><strong>Adresa:</strong> @item.Adresa</p>
+                </div>
+                <!-- Dugmad -->
+                <div class="d-flex flex-column gap-2 flex-shrink-0">
+                    <a asp-action="Edit" asp-route-id="@item.PacijentId" class="btn btn-edit btn-sm">Izmeni</a>
+                    @if (isAdmin)
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.PacijentId" class="btn btn-delete btn-sm">Obriši</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Pretraga po imenu, prezimenu i JMBG
+        document.getElementById('searchInput').addEventListener('input', function () {
+            var filter = this.value.toLowerCase();
+            var cards = document.querySelectorAll('#patientList .info-card');
+
+            cards.forEach(function (card) {
+                var name = card.querySelector('h5').textContent.toLowerCase();
+                var jmbg = card.querySelector('p strong').nextSibling.textContent.toLowerCase();
+                card.style.display = (name.includes(filter) || jmbg.includes(filter)) ? 'block' : 'none';
+            });
+        });
+    </script>
+}

@@ -1,0 +1,60 @@
+@model IEnumerable<KlinikaApp.Models.TblKorisnik>
+
+@{
+    ViewData["Title"] = "Zaposleni";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">@ViewData["Title"]</h1>
+
+    @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+    {
+        <a class="btn btn-edit d-inline-flex align-items-center" asp-action="Create">
+            <i class="bi bi-plus-circle me-2"></i> Novi korisnik
+        </a>
+    }
+</div>
+
+
+<div class="row g-4">
+    @foreach (var korisnik in Model)
+    {
+        <div class="col-12 col-md-6 col-lg-4 d-flex">
+            <div class="user-card info-card w-100">
+                <img src="@(korisnik.Slika != null ?
+                                                  $"data:image/png;base64,{Convert.ToBase64String(korisnik.Slika)}" :
+                                                  Url.Content("~/images/user-placeholder.png"))"
+                 alt="Slika korisnika" />
+
+                <div class="card-content">
+                    <h5>@korisnik.Ime @korisnik.Prezime</h5>
+
+                @if (korisnik.Uloga != null)
+                    {
+                        <p><strong>Uloga:</strong> @korisnik.Uloga.Name</p>
+                    }
+
+                    @if (!string.IsNullOrEmpty(korisnik.Biografija))
+                    {
+                        <p>@korisnik.Biografija</p>
+                    }
+                </div>
+
+                @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                {
+                    <div class="card-buttons">
+                        <a class="btn btn-edit btn-sm" asp-action="Edit" asp-route-id="@korisnik.Id">
+                            <i class="bi bi-pencil"></i> Izmeni
+                        </a>
+                        <a class="btn btn-delete btn-sm" asp-action="Delete" asp-route-id="@korisnik.Id">
+                            <i class="bi bi-trash"></i> Obriši
+                        </a>
+                        <a class="btn btn-primary btn-sm" asp-action="Details" asp-route-id="@korisnik.Id">
+                            <i class="bi bi-info-circle"></i> Detalji
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

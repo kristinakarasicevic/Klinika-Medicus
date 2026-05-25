@@ -1,0 +1,90 @@
+@model IEnumerable<KlinikaApp.Models.TblKarton>
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<KlinikaApp.Models.TblKorisnik> UserManager
+@inject SignInManager<KlinikaApp.Models.TblKorisnik> SignInManager
+
+@{
+    ViewData["Title"] = "Karton pacijenata";
+    var user = SignInManager.Context.User;
+    bool isAdmin = user.IsInRole("Admin");
+    bool isDoctor = user.IsInRole("Doktor");
+}
+
+<h1 class="mb-4" style="color: var(--color-primary-dark)">Karton pacijenata</h1>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    @if (isAdmin || isDoctor)
+    {
+        <a asp-action="Create" class="btn btn-primary">Dodaj novi karton</a>
+    }
+    <input type="text" id="searchInput" class="form-control" placeholder="Pretraži kartone..." style="max-width: 300px;" />
+</div>
+
+<div id="kartonList">
+    @foreach (var item in Model)
+    {
+        <div class="info-card mb-2" data-url="@Url.Action("Details", "Karton", new { id = item.KartonId })">
+            <div class="d-flex justify-content-between align-items-center">
+                <!-- Karton info -->
+                <div class="karton-text flex-grow-1">
+                    <strong class="ime">@item.Pacijent.Ime</strong>
+                    <strong class="prezime">@item.Pacijent.Prezime</strong> -
+                    <span class="jmbg">@item.Pacijent.Jmbg</span>
+                </div>
+
+                <!-- Dugmad -->
+                <div class="d-flex gap-2">
+                    @if (isAdmin)
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.KartonId" class="btn btn-sm btn-outline-primary" title="Izmeni">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.KartonId" class="btn btn-sm btn-outline-danger" title="Obriši">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    }
+                    else if (isDoctor)
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.KartonId" class="btn btn-sm btn-outline-primary" title="Izmeni">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('searchInput');
+            const cards = document.querySelectorAll('#kartonList .info-card');
+
+            // Pretraga po imenu, prezimenu i JMBG
+            searchInput.addEventListener('input', function () {
+                const filter = this.value.toLowerCase();
+
+                cards.forEach(card => {
+                    const ime = card.querySelector('.ime').textContent.toLowerCase();
+                    const prezime = card.querySelector('.prezime').textContent.toLowerCase();
+                    const jmbg = card.querySelector('.jmbg').textContent.toLowerCase();
+
+                    card.style.display = (ime.includes(filter) || prezime.includes(filter) || jmbg.includes(filter)) ? '' : 'none';
+                });
+            });
+
+            // Klik na ceo karton vodi na Details, osim ako je klik na dugme
+            cards.forEach(card => {
+                card.addEventListener('click', function (e) {
+                    if (e.target.closest('a')) return; // klik na dugme ne vodi na Details
+
+                    const url = this.getAttribute('data-url');
+                    if (url) {
+                        window.location.href = url;
+                    }
+                });
+            });
+        });
+    </script>
+}

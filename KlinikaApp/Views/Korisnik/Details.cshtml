@@ -1,0 +1,65 @@
+@model KlinikaApp.Models.TblKorisnik
+
+@{
+    ViewData["Title"] = "Detalji korisnika";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-12 col-lg-10">
+        <div class="info-card p-4 d-flex flex-column flex-lg-row align-items-start gap-4">
+            <!-- Slika korisnika -->
+            <div class="flex-shrink-0 text-center">
+                <img src="@(Model.Slika != null ?
+                                                   $"data:image/png;base64,{Convert.ToBase64String(Model.Slika)}" :
+                                                   Url.Content("~/images/user-placeholder.png"))"
+                     alt="Slika korisnika"
+                     class="user-image" />
+            </div>
+
+            <!-- Detalji korisnika -->
+            <div class="flex-grow-1">
+                <h2 class="mb-3" style="color: var(--color-primary-dark)">
+                    @Model.Ime @Model.Prezime
+                </h2>
+                <p class="mb-4" style="color: var(--color-text-light); font-weight: 500;">
+                    @Model.Uloga?.Name
+                </p>
+
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <th style="width: 150px; color: var(--color-primary-dark);">Ime:</th>
+                            <td>@Model.Ime</td>
+                        </tr>
+                        <tr>
+                            <th style="color: var(--color-primary-dark);">Prezime:</th>
+                            <td>@Model.Prezime</td>
+                        </tr>
+                        <tr>
+                            <th style="color: var(--color-primary-dark);">Email:</th>
+                            <td>@Model.Email</td>
+                        </tr>
+                        <tr>
+                            <th style="color: var(--color-primary-dark);">Telefon:</th>
+                            <td>@Model.Telefon</td>
+                        </tr>
+                        <tr>
+                            <th style="color: var(--color-primary-dark);">Uloga:</th>
+                            <td>@Model.Uloga?.Name</td>
+                        </tr>
+                        <tr>
+                            <th style="color: var(--color-primary-dark);">Biografija:</th>
+                            <td>@Model.Biografija</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-edit">Uredi</a>
+                    <a asp-action="Index" class="btn btn-delete">Nazad na listu</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

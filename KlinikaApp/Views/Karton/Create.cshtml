@@ -1,0 +1,55 @@
+@model KlinikaApp.Models.TblKarton
+
+@{
+    ViewData["Title"] = "Novi karton";
+}
+
+<h1 class="mb-4 text-center" style="color: var(--color-primary-dark)">Dodaj novi karton</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="info-card">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Pacijent -->
+                <div class="form-group mb-3">
+                    <label asp-for="PacijentId" class="form-label">Pacijent</label>
+                    <select asp-for="PacijentId" class="form-control" asp-items="@(ViewData["PacijentId"] as SelectList)"></select>
+                    <span asp-validation-for="PacijentId" class="text-danger"></span>
+                </div>
+
+                <!-- Hroniène bolesti -->
+                <div class="form-group mb-3">
+                    <label asp-for="HronicneBolesti" class="form-label"></label>
+                    <input asp-for="HronicneBolesti" class="form-control" />
+                    <span asp-validation-for="HronicneBolesti" class="text-danger"></span>
+                </div>
+
+                <!-- Alergije -->
+                <div class="form-group mb-3">
+                    <label asp-for="Alergije" class="form-label"></label>
+                    <input asp-for="Alergije" class="form-control" />
+                    <span asp-validation-for="Alergije" class="text-danger"></span>
+                </div>
+
+                <!-- Napomena -->
+                <div class="form-group mb-3">
+                    <label asp-for="Napomena" class="form-label"></label>
+                    <input asp-for="Napomena" class="form-control" />
+                    <span asp-validation-for="Napomena" class="text-danger"></span>
+                </div>
+
+                <!-- Dugmad -->
+                <div class="form-group mt-3 d-flex flex-column gap-2">
+                    <input type="submit" value="Saèuvaj" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-details mt-2 text-center">Nazad na listu</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

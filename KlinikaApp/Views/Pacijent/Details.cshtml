@@ -1,0 +1,44 @@
+﻿@model KlinikaApp.Models.TblPacijent
+
+@{
+    ViewData["Title"] = "Detalji pacijenta";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="info-card">
+            <div class="text-center mb-4">
+                <h2 class="mb-1" style="color: var(--color-primary-dark)">@Model.Ime @Model.Prezime</h2>
+                <hr style="border-color: var(--color-primary-dark); width: 60px; margin: 0.5rem auto 1.5rem;" />
+            </div>
+
+            <div class="mb-3">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>@Html.DisplayNameFor(model => model.Ime):</strong>
+                    <span>@Html.DisplayFor(model => model.Ime)</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>@Html.DisplayNameFor(model => model.Prezime):</strong>
+                    <span>@Html.DisplayFor(model => model.Prezime)</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>@Html.DisplayNameFor(model => model.Jmbg):</strong>
+                    <span>@Html.DisplayFor(model => model.Jmbg)</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>@Html.DisplayNameFor(model => model.DatumRodjenja):</strong>
+                    <span>@Html.DisplayFor(model => model.DatumRodjenja)</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>@Html.DisplayNameFor(model => model.Adresa):</strong>
+                    <span>@Html.DisplayFor(model => model.Adresa)</span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="Edit" asp-route-id="@Model?.PacijentId" class="btn btn-edit">Izmeni</a>
+                <a asp-action="Index" class="btn btn-details">Nazad</a>
+            </div>
+        </div>
+    </div>
+</div>

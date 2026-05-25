@@ -1,0 +1,60 @@
+@model KlinikaApp.Models.TblIzvestaj
+
+@{
+    ViewData["Title"] = "Detalji izveštaja";
+}
+
+<h1 class="mb-4 text-center" style="color: var(--color-primary-dark)">Detalji izveštaja</h1>
+
+<div class="info-card mb-4">
+    <h4>Podaci o pacijentu i kartonu</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Pacijent</dt>
+        <dd class="col-sm-9">@Model.Karton?.Pacijent?.Ime @Model.Karton?.Pacijent?.Prezime - JMBG: @Model.Karton?.Pacijent?.Jmbg</dd>
+
+        <dt class="col-sm-3">Datum kreiranja kartona</dt>
+        <dd class="col-sm-9">@Model.Karton?.DatumKreiranja?.ToString("dd.MM.yyyy")</dd>
+
+        <dt class="col-sm-3">Hroniène bolesti</dt>
+        <dd class="col-sm-9">@Model.Karton?.HronicneBolesti</dd>
+
+        <dt class="col-sm-3">Alergije</dt>
+        <dd class="col-sm-9">@Model.Karton?.Alergije</dd>
+
+        <dt class="col-sm-3">Napomena</dt>
+        <dd class="col-sm-9">@Model.Karton?.Napomena</dd>
+    </dl>
+</div>
+
+<div class="info-card">
+    <h4>Podaci iz izveštaja</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Datum i vreme izveštaja</dt>
+        <dd class="col-sm-9 fw-bold">@Model.Datum.ToString("dd.MM.yyyy HH:mm")</dd>
+
+        <dt class="col-sm-3">Dijagnoza</dt>
+        <dd class="col-sm-9 fw-bold">@Model.Dijagnoza</dd>
+
+        <dt class="col-sm-3">Terapija</dt>
+        <dd class="col-sm-9">@Model.Terapija</dd>
+
+        <dt class="col-sm-3">Napomena</dt>
+        <dd class="col-sm-9">@Model.Napomena</dd>
+
+        <dt class="col-sm-3">Doktor</dt>
+        <dd class="col-sm-9">@Model.Doktor?.Ime @Model.Doktor?.Prezime</dd>
+
+        <dt class="col-sm-3">Termin</dt>
+        <dd class="col-sm-9">@Model.Termin?.VremePocetka.ToString("dd.MM.yyyy HH:mm")</dd>
+    </dl>
+</div>
+
+<div class="text-center mt-3">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.IzvestajId" class="btn btn-primary">Izmeni</a>
+    }
+    <a asp-controller="Karton" asp-action="Details" asp-route-id="@Model.KartonId" class="btn btn-secondary">Nazad na karton</a>
+</div>

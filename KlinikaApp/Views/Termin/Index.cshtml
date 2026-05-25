@@ -1,0 +1,74 @@
+﻿@model IEnumerable<KlinikaApp.Models.TblTermin>
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<TblKorisnik> SignInManager
+@{
+    ViewData["Title"] = "Raspored termina";
+    bool isAdmin = SignInManager.IsSignedIn(User) && User.IsInRole("Admin");
+}
+
+<h1 class="mb-4" style="color: var(--color-primary-dark)">Raspored termina</h1>
+
+<div class="d-flex justify-content-between align-items-center mb-4 gap-2 flex-wrap">
+    <a asp-action="Create" class="btn btn-primary">Dodaj novi termin</a>
+    <input type="date" id="dateFilter" class="form-control" style="max-width: 200px;" />
+    <input type="text" id="searchInput" class="form-control" placeholder="Pretraži po doktoru ili pacijentu..." style="max-width: 300px;" />
+</div>
+
+<div id="timeline">
+    @foreach (var t in Model.OrderByDescending(x => x.VremePocetka))
+    {
+        var bgColor = t.Status == "Zakazan" ? "#cce5ff" : t.Status == "Završен" ? "#f8d7da" : "#f0f0f0";
+        <div class="timeline-item info-card mb-3"
+             data-date="@t.VremePocetka.ToString("yyyy-MM-dd")"
+             data-doktor="@($"{t.Doktor.Ime} {t.Doktor.Prezime}".ToLower())"
+             data-pacijent="@($"{t.Pacijent.Ime} {t.Pacijent.Prezime}".ToLower())"
+             style="background-color:@bgColor;">
+            <div class="d-flex justify-content-between align-items-start">
+                <div class="flex-grow-1">
+                    <div class="timeline-time mb-1" style="font-weight:bold; font-size:1.3rem;">
+                        @t.VremePocetka.ToString("dd.MM.yyyy HH:mm")
+                    </div>
+                    <p class="mb-0"><strong>Trajanje:</strong> @t.TrajanjeMinuta minuta</p>
+                    <p class="mb-0"><strong>Status:</strong> @t.Status</p>
+                    <p class="mb-0"><strong>Doktor:</strong> @t.Doktor.Ime @t.Doktor.Prezime</p>
+                    <p class="mb-0"><strong>Pacijent:</strong> @t.Pacijent.Ime @t.Pacijent.Prezime</p>
+                </div>
+                <div class="d-flex flex-column gap-2 flex-shrink-0">
+                    <a asp-action="Edit" asp-route-id="@t.TerminId" class="btn btn-edit btn-sm">Izmeni</a>
+                    <a asp-action="Details" asp-route-id="@t.TerminId" class="btn btn-details btn-sm">Detalji</a>
+                    @if (isAdmin)
+                    {
+                        <a asp-action="Delete" asp-route-id="@t.TerminId" class="btn btn-delete btn-sm">Obriši</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        const dateInput = document.getElementById('dateFilter');
+        const searchInput = document.getElementById('searchInput');
+
+        function filterTimeline() {
+            const selectedDate = dateInput.value; // yyyy-MM-dd
+            const filterText = searchInput.value.toLowerCase();
+            const items = document.querySelectorAll('#timeline .timeline-item');
+
+            items.forEach(item => {
+                const itemDate = item.getAttribute('data-date');
+                const doktor = item.getAttribute('data-doktor');
+                const pacijent = item.getAttribute('data-pacijent');
+
+                const dateMatch = !selectedDate || itemDate === selectedDate;
+                const textMatch = doktor.includes(filterText) || pacijent.includes(filterText);
+
+                item.style.display = (dateMatch && textMatch) ? 'block' : 'none';
+            });
+        }
+
+        dateInput.addEventListener('change', filterTimeline);
+        searchInput.addEventListener('input', filterTimeline);
+    </script>
+}

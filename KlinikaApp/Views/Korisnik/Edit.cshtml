@@ -1,0 +1,125 @@
+﻿@using KlinikaApp.ViewModels
+@model KorisnikViewModel
+
+@{
+    ViewData["Title"] = "Izmena korisnika";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-12 col-md-6 col-lg-5">
+        <div class="info-card">
+            <div class="text-center mb-4">
+                <img src="~/images/medicus logo transparent.png" alt="Logo Klinike" class="logo-img" />
+                <h1 class="mb-1" style="color: var(--color-primary-dark)">Izmena korisnika</h1>
+                <p style="color: var(--color-text-light)">Ažurirajte podatke korisnika</p>
+            </div>
+
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="returnUrl" value="@(TempData["ReturnUrl"] ?? Context.Request.Headers["Referer"].ToString())" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Ime" class="form-label">Ime</label>
+                    <input asp-for="Ime" class="form-control" placeholder="Unesite ime" />
+                    <span asp-validation-for="Ime" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Prezime" class="form-label">Prezime</label>
+                    <input asp-for="Prezime" class="form-control" placeholder="Unesite prezime" />
+                    <span asp-validation-for="Prezime" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" placeholder="Unesite email adresu" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Biografija" class="form-label">Biografija</label>
+                    <textarea asp-for="Biografija" class="form-control" placeholder="Unesite kratku biografiju"></textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="slikaFile" class="form-label">Slika korisnika</label>
+                    <input type="file" id="slikaFile" name="slikaFile" class="form-control" />
+                </div>
+
+                <div class="form-group mb-3 position-relative">
+                    <label asp-for="Lozinka" class="form-label">Lozinka</label>
+                    <div class="input-group">
+                        <input asp-for="Lozinka" class="form-control rounded-end" id="Lozinka" type="password" placeholder="Unesite lozinku" data-val="false" />
+                        <button type="button" class="btn btn-password" onclick="togglePassword('Lozinka')">👁</button>
+                    </div>
+                    <span asp-validation-for="Lozinka" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3 position-relative">
+                    <label asp-for="PotvrdaLozinke" class="form-label">Potvrda lozinke</label>
+                    <div class="input-group">
+                        <input asp-for="PotvrdaLozinke" class="form-control rounded-end" id="PotvrdaLozinke" type="password" placeholder="Potvrdite lozinku" data-val="false" />
+                        <button type="button" class="btn btn-password" onclick="togglePassword('PotvrdaLozinke')">👁</button>
+                    </div>
+                    <span asp-validation-for="PotvrdaLozinke" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Telefon" class="form-label">Telefon</label>
+                    <input asp-for="Telefon" class="form-control" placeholder="Unesite broj telefona" />
+                </div>
+
+                <div class="form-group mb-4">
+                    <label asp-for="UlogaId" class="form-label">Uloga</label>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <!-- samo admin moze da menja ulogu-->
+                        <select asp-for="UlogaId" class="form-control" asp-items="ViewBag.UlogaId"></select>
+                    }
+                    else
+                    {
+                        <!-- stali korisnici ne mogu menjati ulogu -->
+                        <select asp-for="UlogaId" class="form-control" asp-items="ViewBag.UlogaId" disabled></select>
+                        <input type="hidden" asp-for="UlogaId" />
+                    }
+                </div>
+
+                <div class="d-grid mb-2">
+                    <button type="submit" class="btn btn-primary btn-lg" style="color: black;">Sačuvaj izmene</button>
+                </div>
+
+                <div class="text-center">
+                    <a href="javascript:void(0);"
+                       onclick="history.back();"
+                       class="text-decoration-none"
+                       style="color: var(--color-primary-dark);">
+                        ⬅ Nazad
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === "password" ? "text" : "password";
+        }
+
+        $(function () {
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+            $.validator.unobtrusive.parse("form");
+        });
+    </script>
+}

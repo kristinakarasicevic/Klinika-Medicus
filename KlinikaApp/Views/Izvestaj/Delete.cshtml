@@ -1,0 +1,57 @@
+@model KlinikaApp.Models.TblIzvestaj
+
+@{
+    ViewData["Title"] = "Izbrisati izveštaj";
+}
+
+<h1 class="mb-4 text-center" style="color: var(--color-primary-dark)">Izbrisati izveštaj</h1>
+
+<div class="info-card mb-4">
+    <h4>Podaci o kartonu</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Pacijent</dt>
+        <dd class="col-sm-9">@Model.Karton?.Pacijent?.Ime @Model.Karton?.Pacijent?.Prezime - JMBG: @Model.Karton?.Pacijent?.Jmbg</dd>
+
+        <dt class="col-sm-3">Datum kreiranja kartona</dt>
+        <dd class="col-sm-9">@Model.Karton?.DatumKreiranja?.ToString("dd.MM.yyyy")</dd>
+
+        <dt class="col-sm-3">Hroniène bolesti</dt>
+        <dd class="col-sm-9">@Model.Karton?.HronicneBolesti</dd>
+
+        <dt class="col-sm-3">Alergije</dt>
+        <dd class="col-sm-9">@Model.Karton?.Alergije</dd>
+
+        <dt class="col-sm-3">Napomena</dt>
+        <dd class="col-sm-9">@Model.Karton?.Napomena</dd>
+    </dl>
+</div>
+
+<div class="info-card text-center">
+    <h4>Podaci iz izveštaja</h4>
+    <hr />
+    <dl class="row justify-content-center">
+        <dt class="col-sm-3">Datum izveštaja</dt>
+        <dd class="col-sm-9">@Model.Datum.ToString("dd.MM.yyyy")</dd>
+
+        <dt class="col-sm-3">Dijagnoza</dt>
+        <dd class="col-sm-9">@Model.Dijagnoza</dd>
+
+        <dt class="col-sm-3">Terapija</dt>
+        <dd class="col-sm-9">@Model.Terapija</dd>
+
+        <dt class="col-sm-3">Napomena</dt>
+        <dd class="col-sm-9">@Model.Napomena</dd>
+
+        <dt class="col-sm-3">Doktor</dt>
+        <dd class="col-sm-9">@Model.Doktor?.Ime @Model.Doktor?.Prezime</dd>
+    </dl>
+
+    <p class="text-danger fw-bold fs-5 mt-3">Da li ste sigurni da želite da izbrisete ovaj izveštaj?</p>
+
+    <form asp-action="Delete" class="d-flex justify-content-center gap-2 mt-3">
+        <input type="hidden" asp-for="IzvestajId" />
+        <input type="submit" value="Izbriši" class="btn btn-danger" />
+        <a asp-controller="Karton" asp-action="Details" asp-route-id="@Model.KartonId" class="btn btn-secondary">Odustani</a>
+    </form>
+</div>

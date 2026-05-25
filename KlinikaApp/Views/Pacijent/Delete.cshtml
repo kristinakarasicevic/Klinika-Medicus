@@ -1,0 +1,50 @@
+@model KlinikaApp.Models.TblPacijent
+
+@{
+    ViewData["Title"] = "Brisanje pacijenta";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-12 col-md-6 col-lg-5">
+        <div class="info-card">
+            <div class="text-center mb-4">
+                <h2 class="mb-1" style="color: var(--color-primary-dark)">Detalji pacijenta</h2>
+                <hr style="border-color: var(--color-primary-dark); width: 60px; margin: 0.5rem auto 1.5rem;" />
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <strong>Ime:</strong>
+                    <span>@Model.Ime</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <strong>Prezime:</strong>
+                    <span>@Model.Prezime</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <strong>JMBG:</strong>
+                    <span>@Model.Jmbg</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <strong>Datum roðenja:</strong>
+                    <span>@Model.DatumRodjenja.ToShortDateString()</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <strong>Adresa:</strong>
+                    <span>@Model.Adresa</span>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <p style="color: red; font-weight: 600;">Da li ste sigurni da želite da obrišete ovog pacijenta?</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="PacijentId" />
+                        <button type="submit" class="btn btn-danger btn-lg">Da</button>
+                    </form>
+                    <a asp-action="Index" class="btn btn-details btn-lg">Ne</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

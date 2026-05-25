@@ -1,0 +1,81 @@
+@model KlinikaApp.Models.TblKlinika
+
+@{
+    ViewData["Title"] = "Izmena klinike";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-12 col-md-6 col-lg-5">
+        <div class="info-card">
+            <div class="text-center mb-4">
+                <img src="~/images/medicus logo transparent.png" alt="Logo Klinike" class="logo-img" />
+                <h1 class="mb-1" style="color: var(--color-primary-dark)">Izmena klinike</h1>
+                <p style="color: var(--color-text-light)">Ažurirajte podatke o klinici</p>
+            </div>
+
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="KlinikaId" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Naziv" class="form-label">Naziv klinike</label>
+                    <input asp-for="Naziv" class="form-control" placeholder="Unesite naziv klinike" />
+                    <span asp-validation-for="Naziv" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Opis" class="form-label">Opis</label>
+                    <textarea asp-for="Opis" class="form-control" placeholder="Unesite kratak opis klinike"></textarea>
+                    <span asp-validation-for="Opis" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="DatumOsnivanja" class="form-label">Datum osnivanja</label>
+                    <input asp-for="DatumOsnivanja" type="date" class="form-control" />
+                    <span asp-validation-for="DatumOsnivanja" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Adresa" class="form-label">Adresa</label>
+                    <input asp-for="Adresa" class="form-control" placeholder="Unesite adresu klinike" />
+                    <span asp-validation-for="Adresa" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Telefon" class="form-label">Telefon</label>
+                    <input asp-for="Telefon" class="form-control" placeholder="Unesite broj telefona" />
+                    <span asp-validation-for="Telefon" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="Unesite email adresu" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label asp-for="RadnoVreme" class="form-label">Radno vreme</label>
+                    <textarea asp-for="RadnoVreme" class="form-control" placeholder="Unesite radno vreme (npr. Ponedeljak - Petak 08:00 - 20:00)"></textarea>
+                    <span asp-validation-for="RadnoVreme" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg" style="color: black;">Saèuvaj izmene</button>
+                </div>
+
+                <div class="d-grid">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg">Nazad</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

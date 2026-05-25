@@ -1,0 +1,333 @@
+:root {
+    --color-bg: #f0f7fa; /* svetloplava pozadina */
+    --color-primary: #a3c4f3; /* pastelno plava */
+    --color-primary-dark: #6b9edb; /* tamnija plava */
+    --color-accent: #f5c0e0; /* pastelno roze-ljubièasta */
+    --color-accent-strong: #e8a4d3; /* jaèa roze-ljubièasta */
+    --color-text-main: #2c3e50; /* tamnoplava */
+    --color-text-light: #6c7a89; /* sivo-plava */
+    --color-card-bg: #ffffff;
+    --color-shadow: rgba(0, 0, 0, 0.08);
+    --radius: 18px;
+    --transition: all 0.3s ease;
+    --shadow: 0 4px 10px var(--color-shadow);
+}
+/* Uklanjanje žutog autofill efekta (Chrome/Edge/Safari) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #f8faff inset !important; /* pastelno bela pozadina */
+    box-shadow: 0 0 0px 1000px #f8faff inset !important;
+    -webkit-text-fill-color: black !important; /* crni tekst u polju */
+    transition: background-color 5000s ease-in-out 0s; /* spreèava treperenje */
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    border-radius: var(--radius);
+    padding: 3rem 2rem;
+    color: white;
+    box-shadow: var(--shadow);
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+.logo-img {
+    width: 250px; /* osnovna širina logotipa */
+    height: auto; /* proporcionalna visina */
+    object-fit: contain; /* ne seèe logo */
+    display: block; /* da nema praznog prostora ispod */
+    margin: 0 auto; /* centriraj horizontalno */
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15)); /* nežna senka */
+    transition: transform 0.2s ease-in-out; /* blaga animacija pri hoveru */
+}
+
+    .logo-img:hover {
+        transform: scale(1.05); /* mali zoom efekat pri prelasku miša */
+    }
+    .hero img.logo-placeholder {
+        width: 200px;
+        height: 200px;
+        object-fit: contain;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 3px 6px rgba(0,0,0,0.15));
+    }
+
+    .hero h1 {
+        font-weight: 700;
+        font-size: 2.3rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+/* KARTICE */
+.info-card {
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    transition: var(--transition);
+}
+
+    .info-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .info-card h4 {
+        color: var(--color-primary-dark);
+        font-weight: 600;
+    }
+
+    .info-card p {
+        color: var(--color-text-light);
+    }
+
+.info-img {
+    display: block;
+    margin: 0 auto;
+    width: 95%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+}
+
+/* Dugmad */
+.btn-primary {
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 10px 18px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+    .btn-primary:hover {
+        background: var(--color-primary-dark);
+        transform: translateY(-2px);
+    }
+
+
+
+
+/* Stil za dugmad u kartici klinike */
+.info-card .btn {
+    border-radius: var(--radius);
+    font-weight: 500;
+    padding: 8px 16px;
+    transition: var(--transition);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15); /* blaga senka */
+    border: 1px solid transparent; /* placeholder border */
+}
+
+.btn-edit, .btn-delete {
+    border-radius: 25px;
+    font-weight: 500;
+    padding: 8px 18px;
+    transition: var(--transition);
+    color: white;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+/* Edit dugme (plavo-ljubièasto) */
+.btn-edit {
+    background-color: #6CB4EE; /* pastel plava */
+    border: 1px solid #5293D3;
+}
+
+    .btn-edit:hover {
+        background-color: #5293D3;
+    }
+
+/* Delete dugme (ljubièasto-roze) */
+.btn-delete {
+    background-color: #D49ED9; /* pastel ljubièasta/roze */
+    border: 1px solid #BA81C0;
+}
+
+    .btn-delete:hover {
+        background-color: #BA81C0;
+    }
+
+
+/* Dugme za Detalji */
+.btn-details {
+    background-color: #FFD7E5; /* svetlo roze/ljubièasta */
+    color: #3d2f28;
+    border: 1px solid #FFB3CC;
+}
+
+    .btn-details:hover {
+        background-color: #FFB3CC;
+    }
+
+.user-card {
+    background: var(--color-card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 1.5rem;
+    transition: var(--transition);
+    overflow: hidden;
+    height: 100%;
+}
+
+    .user-card img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 1rem;
+        flex-shrink: 0;
+    }
+
+    .user-card .card-content {
+        flex-grow: 1;
+        overflow-y: auto;
+    }
+
+    .user-card h5 {
+        margin-bottom: 0.5rem;
+        color: var(--color-text-main);
+        font-weight: 600;
+    }
+
+    .user-card p {
+        color: var(--color-text-light);
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .user-card .card-buttons {
+        margin-top: 1rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+.info-card {
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem 1.5rem;
+    transition: var(--transition);
+}
+
+    .info-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .info-card .logo-placeholder {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        margin: 0 auto 1rem;
+    }
+
+.btn-primary {
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: white;
+    padding: 10px 18px;
+    font-weight: 500;
+    border: 1px solid rgba(0,0,0,0.08);
+    transition: var(--transition);
+}
+
+    .btn-primary:hover {
+        background: var(--color-primary-dark);
+        transform: translateY(-2px);
+    }
+
+.form-control {
+    border-radius: 18px; /* veæa zaobljenost */
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 10px 14px;
+}
+
+    .form-control:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 0.2rem rgba(163,196,243,0.25);
+    }
+
+/* Za dugme unutar input group za lozinku */
+.btn-password {
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent-strong);
+    border-left: none;
+    color: white;
+    border-radius: 0 25px 25px 0; /* da izgleda integrisano u input */
+    padding: 0 12px;
+    transition: var(--transition);
+}
+
+    .btn-password:hover {
+        background-color: var(--color-accent-strong);
+    }
+
+.user-image {
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+    border-radius: var(--radius);
+    border: none; /* uklonjen border */
+    box-shadow: var(--shadow);
+}
+
+table.table td, table.table th {
+    vertical-align: top;
+    padding: 0.5rem 0.75rem;
+    border-top: 1px solid rgba(0,0,0,0.05); /* minimalni razdvajaci */
+}
+
+table.table th {
+    font-weight: 600;
+}
+
+/* Responsive: na manjim ekranima slika ide iznad detalja */
+@media (max-width: 991px) {
+    .info-card {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .user-image {
+        width: 200px;
+        height: 200px;
+    }
+
+    table.table td, table.table th {
+        display: block;
+        width: 100%;
+    }
+
+    table.table th {
+        margin-top: 0.5rem;
+    }
+}
